@@ -39,6 +39,7 @@ struct Harness {
     Config cfg;
     RuleEngine rules;
     FlowTracker flows;
+    HostTracker hosts;
     VerdictCache cache{1000};
     LearningMode learning;
     MemoryNotifier notifier;
@@ -59,7 +60,7 @@ struct Harness {
         auto m = std::make_unique<FixedModel>(score);
         model = m.get();
         ai = std::make_unique<AIDecisionEngine>(std::move(m), cfg.ai);
-        dc = std::make_unique<DecisionCoordinator>(cfg, rules, flows, cache, ai.get(), learning, notifier, &sink);
+        dc = std::make_unique<DecisionCoordinator>(cfg, rules, flows, hosts, cache, ai.get(), learning, notifier, &sink);
     }
     ~Harness() {
         ai->stop();
